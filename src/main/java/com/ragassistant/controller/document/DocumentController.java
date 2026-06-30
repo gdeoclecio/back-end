@@ -3,6 +3,7 @@ package com.ragassistant.controller.document;
 import com.ragassistant.application.dto.response.ChunkResponse;
 import com.ragassistant.application.dto.response.DocumentResponse;
 import com.ragassistant.application.service.ChunkService;
+import com.ragassistant.application.service.DocumentProcessingService;
 import com.ragassistant.application.service.DocumentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,6 +22,7 @@ public class DocumentController {
 
     private final DocumentService documentService;
     private final ChunkService chunkService;
+    private final DocumentProcessingService documentProcessingService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<DocumentResponse> uploadDocument(@RequestParam("file") MultipartFile file) {
@@ -32,6 +34,8 @@ public class DocumentController {
                 file.getOriginalFilename(),
                 file.getContentType(),
                 file.getSize());
+
+        documentProcessingService.processDocument(response.id(), file);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
