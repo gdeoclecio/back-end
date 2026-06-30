@@ -1,8 +1,12 @@
 spring:
+  sql:
+    init:
+      mode: always
+
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:rag_assistant_dev}
     username: postgres
-    password: 88138315
+    password: ${DB_PASSWORD:88138315}
 
   jpa:
     hibernate:
